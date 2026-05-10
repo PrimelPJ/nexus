@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  nexus:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - nexus-data:/data
+    environment:
+      PORT: "8080"
+      NEXUS_DB: "/data/nexus.db"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+volumes:
+  nexus-data:
